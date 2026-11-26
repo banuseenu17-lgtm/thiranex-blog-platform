@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}{% if post %}Edit{% else %}New{% endif %} post · BlogSpace{% endblock %}{% block content %}
+<div class="form-wrap wide"><p class="eyebrow">YOUR STORY</p><h1>{% if post %}Edit your post{% else %}Create a post{% endif %}</h1>
+<form method="post"><label>Title</label><input name="title" required maxlength="150" value="{{ post.title if post else '' }}" placeholder="Give your story a title"><label>Content</label><textarea name="content" required rows="12" placeholder="Write your thoughts here...">{{ post.content if post else '' }}</textarea><button class="button full">{% if post %}Save changes{% else %}Publish post{% endif %}</button></form></div>{% endblock %}

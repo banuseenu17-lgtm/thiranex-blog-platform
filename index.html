@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Home · BlogSpace{% endblock %}
+{% block content %}
+<section class="hero"><p class="eyebrow">IDEAS. STORIES. COMMUNITY.</p><h1>Share what’s on<br>your mind.</h1><p>Create posts, exchange ideas and join the conversation.</p>
+{% if logged_in_user %}<a class="button" href="{{ url_for('new_post') }}">＋ Create a post</a>{% else %}<a class="button" href="{{ url_for('register') }}">Get started</a>{% endif %}</section>
+<div class="section-head"><div><p class="eyebrow">THE COMMUNITY</p><h2>Latest stories</h2></div><span class="muted">{{ posts|length }} posts</span></div>
+{% if posts %}<div class="post-grid">{% for post in posts %}<article class="post-card"><div class="post-meta">BY {{ post.username|upper }} · {{ post.created_at }}</div><h3><a href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a></h3><p>{{ post.content[:180] }}{% if post.content|length > 180 %}…{% endif %}</p><div class="card-bottom"><a href="{{ url_for('post_detail', post_id=post.id) }}">Read story →</a><span>💬 {{ post.comment_count }}</span></div></article>{% endfor %}</div>
+{% else %}<div class="empty"><h3>No posts yet</h3><p>Be the first to share a story with the community.</p>{% if logged_in_user %}<a class="button" href="{{ url_for('new_post') }}">Write the first post</a>{% else %}<a href="{{ url_for('register') }}">Create an account</a>{% endif %}</div>{% endif %}
+{% endblock %}

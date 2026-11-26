@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Login · BlogSpace{% endblock %}{% block content %}
+<div class="form-wrap"><p class="eyebrow">WELCOME BACK</p><h1>Log in</h1><p class="muted">Continue sharing your ideas.</p>
+<form method="post"><label>Username or email</label><input name="identity" required placeholder="Your username or email"><label>Password</label><input name="password" type="password" required placeholder="Your password"><button class="button full">Login</button></form><p class="form-foot">New here? <a href="{{ url_for('register') }}">Create an account</a></p></div>{% endblock %}
